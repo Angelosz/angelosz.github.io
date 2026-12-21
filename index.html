@@ -1,44 +1,309 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            text-align: center;
-        }
-        header {
-            background-color: #333;
-            color: #fff;
-            padding: 1rem;
-        }
-        section {
-            margin: 2rem auto;
-            max-width: 800px;
-        }
-        footer {
-            background-color: #f4f4f4;
-            padding: 1rem;
-            position: fixed;
-            bottom: 0;
-            width: 100%;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- YouTube videos need to know which site they are on, or they show error 153 -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title data-i18n="meta.title.home">Ángel Cabrera Gil – Game and app developer</title>
+  <meta name="description" content="Portfolio of Ángel Cabrera Gil, a software and game developer working with Unreal Engine, Unity, Android and C++." data-i18n-attr="content:meta.desc.home">
+  <meta property="og:title" content="Ángel Cabrera Gil – Game and app developer">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0F1733">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Crect width='9' height='9' fill='%230F1733'/%3E%3Cpath fill='%23EAF0FB' d='M3 1h3v1H3zM2 2h1v6H2zM6 2h1v6H6zM3 4h3v1H3z'/%3E%3Cpath fill='%23FF5FC4' d='M2 8h5v1H2z'/%3E%3C/svg%3E">
+
+  <script>
+    /* Hides the page for a moment when it may be shown in Spanish, so the English
+       text never flashes on screen. js/i18n.js shows it again; this is the fallback. */
+    (function () {
+      var d = document.documentElement, hide = false;
+      try {
+        var q = new URLSearchParams(location.search).get('lang');
+        var s = q || localStorage.getItem('lang');
+        var n = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+        hide = s ? s === 'es' : /^es/i.test(n);
+      } catch (e) {}
+      if (hide) {
+        d.classList.add('i18n-pending');
+        setTimeout(function () { d.classList.remove('i18n-pending'); }, 1500);
+      }
+    })();
+  </script>
+
+  <link rel="preload" href="assets/fonts/pixelify-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-    <header>
-        <h1>My Portfolio</h1>
-    </header>
-    <section>
-        <h2>Welcome!</h2>
-        <p>This is my portfolio showcasing all my projects.</p>
+<body id="top">
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap top__inner">
+      <a class="top__name" href="index.html">Ángel Cabrera Gil</a>
+      <nav aria-label="Main" data-i18n-attr="aria-label:nav.main">
+        <ul class="top__nav">
+          <li><a class="has-cursor" href="index.html" aria-current="page" data-i18n="nav.about">About</a></li>
+          <li><a class="has-cursor" href="projects.html" data-i18n="nav.projects">Projects</a></li>
+          <!-- ENGINE-LINK (hidden for now): <li><a class="has-cursor" href="engine.html" data-i18n="nav.engine">Engine</a></li> -->
+          <li><a class="has-cursor" href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+        <button type="button" class="px" data-lang="en" lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="px" data-lang="es" lang="es" aria-pressed="false">ES</button>
+      </div>
+    </div>
+    <div class="top__progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="name">
+      <div class="wrap hero__inner">
+        <h1 id="name" class="hero__name"><span>Ángel</span><span>Cabrera Gil</span></h1>
+        <p class="hero__role" data-i18n="role">Game and app developer</p>
+        <p class="hero__intro" data-i18n="home.hero.intro">I build games in Unreal Engine and Unity, and apps for Android. Now I'm also building my own 2D game engine in C++.</p>
+      </div>
     </section>
-    <footer>
-        <p>&copy; 2024 Ángel Cabrera Gil</p>
-    </footer>
+
+    <!-- ============ LINKS TO THE OTHER PAGES ============ -->
+    <section class="section" id="explore" aria-labelledby="explore-title">
+      <div class="wrap section__inner">
+        <h2 id="explore-title" class="visually-hidden" data-i18n="home.explore">Explore my work</h2>
+
+        <div class="doors">
+
+          <article class="banner banner--projects px">
+            <div class="banner__montage">
+              <div class="shot unreal" data-ph="C"><img src="assets/img/cell-by-cell.png" data-fallback="https://static.wixstatic.com/media/fe1a8a_bdae257f28194a5e93ca6d99e1eaa56d~mv2.png/v1/fill/w_845,h_428,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/NotBuilder.png" loading="lazy" alt=""></div>
+              <div class="shot unity" data-ph="B"><img src="assets/img/back-from-hell.png" data-fallback="https://static.wixstatic.com/media/fe1a8a_d6aebb3d28104f3b8abb0dda6c1ae5f6~mv2.png/v1/fill/w_600,h_338,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/BackFromHell_edited.png" loading="lazy" alt=""></div>
+              <div class="shot android" data-ph="H"><img src="assets/img/cat-home.png" data-fallback="https://static.wixstatic.com/media/fe1a8a_711911c5b6ff49b5ab13d8d18f7fd866~mv2.png/v1/fill/w_525,h_1101,al_c,q_90,enc_avif,quality_auto/fe1a8a_711911c5b6ff49b5ab13d8d18f7fd866~mv2.png" loading="lazy" alt=""></div>
+            </div>
+            <div class="banner__body">
+              <h3 class="item__title" data-i18n="home.projects.title">Projects</h3>
+              <p data-i18n="home.projects.text">Games and apps, from a published Android game to prototypes in Unreal Engine and Unity.</p>
+              <a class="btn" href="projects.html" data-i18n="home.projects.cta">See all projects</a>
+            </div>
+          </article>
+
+          <!-- ENGINE-LINK (hidden for now): to show the Engine banner again, delete this line and the "ENGINE-LINK end" line below.
+          <article class="banner banner--engine px cpp">
+            <div class="banner__montage banner__montage--single">
+              <div class="shot cpp" data-ph="C"><img src="assets/engine-art.svg" alt=""></div>
+            </div>
+            <div class="banner__body">
+              <div class="banner__head">
+                <h3 class="item__title" data-i18n="home.engine.title">Game engine</h3>
+                <span class="status" data-i18n="home.engine.status">In progress</span>
+              </div>
+              <p data-i18n="home.engine.text">A small C++ engine for making 2D games.</p>
+              <a class="btn" href="engine.html" data-i18n="home.engine.cta">Follow the engine</a>
+            </div>
+          </article>
+          ENGINE-LINK end -->
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap section__inner">
+        <h2 id="about-title" class="section__title" data-i18n="home.about.title">About</h2>
+
+        <div class="about">
+          <div class="about__text">
+            <p class="lede" data-i18n="home.about.lede">I'm a software developer specialized in game programming, with experience in Unreal Engine and in building Android apps. I also have experience in web development, data handling and working with ready-made frameworks.</p>
+            <p data-i18n="home.about.p2">I'm currently doing a Master's in Game Development at Voxel School. I keep building personal projects while I learn more C++ and how engines and tools for games are made.</p>
+            <p data-i18n="home.about.p3">I learn by building. Many of my projects start with a game I enjoy and want to understand from the inside, and I take part in game jams such as Canary Game Island 2024.</p>
+            <p data-i18n="home.about.p4">I like passing on what I know: I've led and mentored colleagues, and taught Unreal Engine classes to students from different institutions.</p>
+          </div>
+
+          <div class="toolbox">
+            <h3 class="toolbox__title" data-i18n="home.tools.title">What I build with</h3>
+            <ul class="toolbox__list">
+              <li class="slot px unreal">
+                <span class="slot__name">Unreal Engine</span>
+                <span class="slot__what">Triportation, Cell by Cell, The Hero, The Adventurer</span>
+              </li>
+              <li class="slot px unity">
+                <span class="slot__name">Unity</span>
+                <span class="slot__what">Defend the Realm, Back From Hell</span>
+              </li>
+              <li class="slot px android">
+                <span class="slot__name" data-i18n="home.tools.android">Android and Kotlin</span>
+                <span class="slot__what" data-i18n="home.tools.android.what">CatBattles: Adventures, with Jetpack Compose and Room</span>
+              </li>
+              <li class="slot px cpp">
+                <span class="slot__name">C++</span>
+                <span class="slot__what" data-i18n="home.tools.cpp.what">My own 2D game engine, in progress</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="wrap section__inner">
+        <h2 id="experience-title" class="section__title" data-i18n="home.exp.title">Experience</h2>
+
+        <ol class="timeline">
+
+          <li class="android">
+            <p class="timeline__years">2024–2025</p>
+            <div>
+              <h3 class="timeline__role" data-i18n="home.exp1.role">Android game, independent project</h3>
+              <p class="timeline__sub" data-i18n="home.exp1.sub">CatBattles: Adventures, published on Google Play</p>
+              <ul class="bullets">
+                <li data-i18n="home.exp1.b1">Built a complete turn-based strategy game with RPG mechanics.</li>
+                <li data-i18n="home.exp1.b2">Implemented the combat logic, abilities and character progression.</li>
+                <li data-i18n="home.exp1.b3">Used Kotlin, Jetpack Compose, Room Database and LiveData/Flow.</li>
+                <li data-i18n="home.exp1.b4">Optimized performance and designed the user experience.</li>
+              </ul>
+              <p class="timeline__links">
+                <a href="https://play.google.com/store/apps/details?id=angelosz.catbattlegame">Google Play</a>
+                <a href="https://github.com/Angelosz/CatBattleGame">GitHub</a>
+              </p>
+            </div>
+          </li>
+
+          <li class="unreal">
+            <p class="timeline__years">2023–2024</p>
+            <div>
+              <h3 class="timeline__role" data-i18n="home.exp2.role">Software developer</h3>
+              <p class="timeline__sub" data-i18n="home.exp2.sub">Wise Dreams. Triportation VR, an immersive 3D virtual visit for tourism in the Canary Islands, made with Unreal Engine.</p>
+              <ul class="bullets">
+                <li data-i18n="home.exp2.b1">Designed and implemented the main game systems and the user interface logic for a guided 3D virtual reality experience.</li>
+                <li data-i18n="home.exp2.b2">Developed systems with Unreal Engine, C++ and Blueprint visual scripting.</li>
+                <li data-i18n="home.exp2.b3">Led and advised the development team on Blueprint workflows and C++ development.</li>
+                <li data-i18n="home.exp2.b4">Designed the project architecture and worked with other departments on web and software projects.</li>
+                <li data-i18n="home.exp2.b5">Used Subversion for version control.</li>
+              </ul>
+              <p class="timeline__result" data-i18n="home.exp2.result">Result: the main systems I developed for Triportation VR were used in the company's showcase project, which helped attract new investment.</p>
+              <p class="timeline__links">
+                <a href="projects.html#triportation" data-i18n="home.exp2.link">See the project</a>
+              </p>
+            </div>
+          </li>
+
+          <li>
+            <p class="timeline__years">2018–2022</p>
+            <div>
+              <h3 class="timeline__role" data-i18n="home.exp3.role">Freelance miniature artist</h3>
+              <p class="timeline__text" data-i18n="home.exp3.text">I worked independently, creating and selling hand-painted figures and taking custom commissions. I built an engaged audience online and ran every part of the business, from talking to clients to marketing.</p>
+            </div>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ EDUCATION AND SKILLS ============ -->
+    <section class="section" id="education" aria-labelledby="education-title">
+      <div class="wrap section__inner">
+        <h2 id="education-title" class="section__title" data-i18n="home.edu.title">Education and skills</h2>
+
+        <div class="cv">
+          <div class="cv__col">
+            <div>
+              <h3 data-i18n="home.edu.h">Education</h3>
+              <ul class="edu">
+                <li class="edu__main px unity">
+                  <span class="edu__what" data-i18n="home.edu1">Master's in Game Development</span>
+                  <span class="edu__year">2026–27</span>
+                  <span class="edu__where">Voxel School</span>
+                  <span class="edu__note" data-i18n="home.edu1.note">In progress</span>
+                </li>
+                <li>
+                  <span class="edu__what" data-i18n="home.edu2">Higher Technician in Video Game and Virtual Reality Development</span>
+                  <span class="edu__year">2026</span>
+                  <span class="edu__where">I.E.S. El Rincón</span>
+                </li>
+                <li>
+                  <span class="edu__what" data-i18n="home.edu3">Higher Technician in Web Application Development (DAW)</span>
+                  <span class="edu__year">2013</span>
+                  <span class="edu__where">I.E.S. El Rincón</span>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 data-i18n="home.cert.h">Certificates and courses</h3>
+              <ul class="edu">
+                <li>
+                  <span class="edu__what">Unity Certified User: Programmer</span>
+                  <span class="edu__year">2026</span>
+                  <span class="edu__where">Unity Technologies</span>
+                </li>
+                <li>
+                  <span class="edu__what" data-i18n="home.course1">Android Compose Basics (100 hours)</span>
+                  <span class="edu__year">2024</span>
+                  <span class="edu__where" data-i18n="home.course.google">Official Google course</span>
+                </li>
+                <li>
+                  <span class="edu__what">Jetpack Compose for Android developer</span>
+                  <span class="edu__year">2024</span>
+                  <span class="edu__where" data-i18n="home.course.google">Official Google course</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cv__col">
+            <div>
+              <h3 data-i18n="home.skills.h">Skills</h3>
+              <dl class="facts">
+                <dt data-i18n="home.skills.lang">Programming languages</dt>
+                <dd>Kotlin, C#, C++</dd>
+                <dt data-i18n="home.skills.game">Game development</dt>
+                <dd data-i18n="home.skills.game.v">Unity, Unreal Engine, Blueprint visual scripting, virtual reality</dd>
+                <dt data-i18n="home.skills.android">Android development</dt>
+                <dd>Jetpack Compose, Room, Android Studio</dd>
+                <dt data-i18n="home.skills.tools">Tools and technologies</dt>
+                <dd>Git, Subversion, MySQL, JSON</dd>
+              </dl>
+            </div>
+
+            <div>
+              <h3 data-i18n="home.langs.h">Languages</h3>
+              <dl class="facts">
+                <dt data-i18n="home.langs.es">Spanish</dt>
+                <dd data-i18n="home.langs.native">Native</dd>
+                <dt data-i18n="home.langs.en">English</dt>
+                <dd data-i18n="home.langs.pro">Professional</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap section__inner">
+        <h2 id="contact-title" class="section__title" data-i18n="home.contact.title">Contact</h2>
+        <p class="lede" data-i18n="home.contact.lede">Write to me, or find my work in these places.</p>
+        <ul class="contact__links">
+          <li><a class="has-cursor" href="mailto:angelcabgil@gmail.com">angelcabgil@gmail.com</a><span data-i18n="home.contact.email">Email</span></li>
+          <li><a class="has-cursor" href="https://www.linkedin.com/in/angel-cabrera-gil">LinkedIn</a><span data-i18n="home.contact.linkedin">Professional profile</span></li>
+          <li><a class="has-cursor" href="https://github.com/Angelosz">GitHub</a><span data-i18n="home.contact.github">Source code</span></li>
+          <li><a class="has-cursor" href="https://angelosz.itch.io/">itch.io</a><span data-i18n="home.contact.itch">Game jams and prototypes</span></li>
+          <li><a class="has-cursor" href="https://play.google.com/store/apps/details?id=angelosz.catbattlegame">Google Play</a><span>CatBattles: Adventures</span></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <p>© <span id="year">2026</span> Ángel Cabrera Gil</p>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>

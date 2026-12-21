@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title data-i18n="meta.title.engine">Game engine – Ángel Cabrera Gil</title>
+  <meta name="description" content="A small 2D game engine written in C++ by Ángel Cabrera Gil, and the games made with it." data-i18n-attr="content:meta.desc.engine">
+  <meta property="og:title" content="Game engine – Ángel Cabrera Gil">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0F1733">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Crect width='9' height='9' fill='%230F1733'/%3E%3Cpath fill='%23EAF0FB' d='M3 1h3v1H3zM2 2h1v6H2zM6 2h1v6H6zM3 4h3v1H3z'/%3E%3Cpath fill='%23FF5FC4' d='M2 8h5v1H2z'/%3E%3C/svg%3E">
+
+  <script>
+    /* Hides the page for a moment when it may be shown in Spanish, so the English
+       text never flashes on screen. js/i18n.js shows it again; this is the fallback. */
+    (function () {
+      var d = document.documentElement, hide = false;
+      try {
+        var q = new URLSearchParams(location.search).get('lang');
+        var s = q || localStorage.getItem('lang');
+        var n = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+        hide = s ? s === 'es' : /^es/i.test(n);
+      } catch (e) {}
+      if (hide) {
+        d.classList.add('i18n-pending');
+        setTimeout(function () { d.classList.remove('i18n-pending'); }, 1500);
+      }
+    })();
+  </script>
+
+  <link rel="preload" href="assets/fonts/pixelify-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap top__inner">
+      <a class="top__name" href="index.html">Ángel Cabrera Gil</a>
+      <nav aria-label="Main" data-i18n-attr="aria-label:nav.main">
+        <ul class="top__nav">
+          <li><a class="has-cursor" href="index.html" data-i18n="nav.about">About</a></li>
+          <li><a class="has-cursor" href="projects.html" data-i18n="nav.projects">Projects</a></li>
+          <!-- ENGINE-LINK (hidden for now): <li><a class="has-cursor" href="engine.html" aria-current="page" data-i18n="nav.engine">Engine</a></li> -->
+          <li><a class="has-cursor" href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+        <button type="button" class="px" data-lang="en" lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="px" data-lang="es" lang="es" aria-pressed="false">ES</button>
+      </div>
+    </div>
+    <div class="top__progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head wrap" aria-labelledby="page-title">
+      <h1 id="page-title" class="page-title" data-i18n="engine.title">Game engine</h1>
+      <p><span class="status cpp" data-i18n="home.engine.status">In progress</span></p>
+      <p class="lede" data-i18n="engine.lede">A small game engine written in C++ for making 2D games.</p>
+    </section>
+
+    <!-- ============ ABOUT THE ENGINE ============ -->
+    <section class="section" id="about-engine" aria-labelledby="about-engine-title">
+      <div class="wrap section__inner">
+        <h2 id="about-engine-title" class="section__title" data-i18n="engine.about.title">About the engine</h2>
+
+        <article class="feature">
+          <!--
+            Replace this picture with a screenshot or GIF of the engine running.
+            Save it as assets/img/engine.png (or .gif), then change the src below
+            to "assets/img/engine.png".
+          -->
+          <figure class="shot px cpp" data-ph="C">
+            <img src="assets/engine-art.svg" alt="Illustration of a tile map editor, one of the tools used to make 2D games" data-i18n-attr="alt:engine.alt">
+          </figure>
+
+          <div class="feature__text">
+            <dl class="facts">
+              <dt data-i18n="facts.language">Language</dt>
+              <dd><span class="key cpp"></span>C++</dd>
+              <dt data-i18n="facts.madefor">Made for</dt>
+              <dd data-i18n="engine.madefor">2D games</dd>
+              <dt data-i18n="facts.status">Status</dt>
+              <dd data-i18n="engine.status">In development</dd>
+            </dl>
+
+            <p data-i18n="engine.p1">I'm building this engine on my own. It's a way to learn more C++ and to understand how engines and the tools for making games are built.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ GAMES MADE WITH IT ============ -->
+    <section class="section" id="engine-games" aria-labelledby="engine-games-title">
+      <div class="wrap section__inner">
+        <h2 id="engine-games-title" class="section__title" data-i18n="engine.games.title">Games made with it</h2>
+
+        <p class="empty" data-i18n="engine.games.empty">The first game made with the engine will appear here.</p>
+
+        <!--
+          TEMPLATE for a game made with the engine. Copy this block under the "empty" line,
+          remove the comment marks, and delete the <p class="empty"> line above. Several
+          games go in the same <ul>. They use the same cards as the Projects page,
+          so "See more" opens with the same animation.
+
+        <ul class="tiles">
+          <li class="tile px cpp" data-engine="cpp">
+            <figure class="shot" data-ph="G">
+              <img src="assets/img/my-game.png" loading="lazy" alt="Screenshot of my game">
+            </figure>
+            <div class="tile__body">
+              <p class="meta"><span class="engine"><span class="key"></span>C++ engine</span><span class="year">2027</span></p>
+              <h3 class="item__title">Name of the game</h3>
+              <p>One line about the game.</p>
+              <button type="button" class="toggle toggle--small px" aria-expanded="false" aria-controls="more-my-game">See more</button>
+            </div>
+            <div class="tile__more" id="more-my-game">
+              <div class="tile__more-inner"><div class="tile__more-body">
+                <p>More details, extra pictures, or a video, here.</p>
+              </div></div>
+            </div>
+          </li>
+        </ul>
+        -->
+      </div>
+    </section>
+
+    <!-- ============ FOLLOW THE PROGRESS ============ -->
+    <section class="section" id="follow" aria-labelledby="follow-title">
+      <div class="wrap section__inner">
+        <h2 id="follow-title" class="section__title" data-i18n="engine.follow.title">Follow the progress</h2>
+        <p class="lede" data-i18n="engine.follow.lede">New versions and games will be shared here, on GitHub and on itch.io.</p>
+        <p class="links" style="display:flex;flex-wrap:wrap;gap:0.5rem 1.75rem">
+          <a href="https://github.com/Angelosz">GitHub</a>
+          <a href="https://angelosz.itch.io/">itch.io</a>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <p>© <span id="year">2026</span> Ángel Cabrera Gil</p>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

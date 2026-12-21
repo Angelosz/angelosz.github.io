@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- YouTube videos need to know which site they are on, or they show error 153 -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title data-i18n="meta.title.projects">Projects – Ángel Cabrera Gil</title>
+  <meta name="description" content="Games and apps by Ángel Cabrera Gil: Triportation VR, CatBattles: Adventures and projects in Unreal Engine and Unity." data-i18n-attr="content:meta.desc.projects">
+  <meta property="og:title" content="Projects – Ángel Cabrera Gil">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0F1733">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Crect width='9' height='9' fill='%230F1733'/%3E%3Cpath fill='%23EAF0FB' d='M3 1h3v1H3zM2 2h1v6H2zM6 2h1v6H6zM3 4h3v1H3z'/%3E%3Cpath fill='%23FF5FC4' d='M2 8h5v1H2z'/%3E%3C/svg%3E">
+
+  <script>
+    /* Hides the page for a moment when it may be shown in Spanish, so the English
+       text never flashes on screen. js/i18n.js shows it again; this is the fallback. */
+    (function () {
+      var d = document.documentElement, hide = false;
+      try {
+        var q = new URLSearchParams(location.search).get('lang');
+        var s = q || localStorage.getItem('lang');
+        var n = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+        hide = s ? s === 'es' : /^es/i.test(n);
+      } catch (e) {}
+      if (hide) {
+        d.classList.add('i18n-pending');
+        setTimeout(function () { d.classList.remove('i18n-pending'); }, 1500);
+      }
+    })();
+  </script>
+
+  <link rel="preload" href="assets/fonts/pixelify-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap top__inner">
+      <a class="top__name" href="index.html">Ángel Cabrera Gil</a>
+      <nav aria-label="Main" data-i18n-attr="aria-label:nav.main">
+        <ul class="top__nav">
+          <li><a class="has-cursor" href="index.html" data-i18n="nav.about">About</a></li>
+          <li><a class="has-cursor" href="projects.html" aria-current="page" data-i18n="nav.projects">Projects</a></li>
+          <!-- ENGINE-LINK (hidden for now): <li><a class="has-cursor" href="engine.html" data-i18n="nav.engine">Engine</a></li> -->
+          <li><a class="has-cursor" href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+        <button type="button" class="px" data-lang="en" lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="px" data-lang="es" lang="es" aria-pressed="false">ES</button>
+      </div>
+    </div>
+    <div class="top__progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head wrap" aria-labelledby="page-title">
+      <h1 id="page-title" class="page-title" data-i18n="proj.title">Projects</h1>
+      <p class="lede" data-i18n="proj.lede">A published Android game, my work on a VR product, and projects I built to learn.</p>
+    </section>
+
+    <!-- ============ PROFESSIONAL WORK ============ -->
+    <section class="section" id="triportation" aria-labelledby="work-title">
+      <div class="wrap section__inner">
+        <h2 id="work-title" class="section__title" data-i18n="proj.work.title">Professional work</h2>
+
+        <article class="feature">
+          <!--
+            Images: the file in assets/img/ is used when it exists. Until then,
+            data-fallback loads the picture from your old Wix site. Once you have
+            saved the file in assets/img/, you can delete the data-fallback.
+          -->
+          <figure class="shot px unreal" data-ph="T">
+            <img src="assets/img/triportation-world-map.jpg" data-fallback="https://static.wixstatic.com/media/fe1a8a_463f437a50914ad7a1961ee38c785731~mv2.jpg/v1/fill/w_600,h_338,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/WorldMap.jpg" alt="The world map used to choose a destination in Triportation" data-i18n-attr="alt:proj.tri.alt">
+          </figure>
+
+          <div class="feature__text">
+            <h3 class="item__title">Triportation</h3>
+            <p class="lede" data-i18n="proj.tri.lede">A virtual reality program that takes people to some of the world's most captivating tourist destinations from their own home. Built with Unreal Engine for an immersive, interactive experience.</p>
+
+            <dl class="facts">
+              <dt data-i18n="facts.studio">Studio</dt>
+              <dd>Wise Dreams</dd>
+              <dt data-i18n="facts.year">Year</dt>
+              <dd>2023–2024</dd>
+              <dt data-i18n="facts.engine">Engine</dt>
+              <dd><span class="key unreal"></span><span data-i18n="proj.tri.engine">Unreal Engine, C++ and Blueprint</span></dd>
+              <dt data-i18n="facts.platform">Platform</dt>
+              <dd data-i18n="proj.tri.platform">Virtual reality</dd>
+              <dt data-i18n="facts.role">My role</dt>
+              <dd data-i18n="proj.tri.role">Systems design and development, full rewrite, mentoring</dd>
+              <dt data-i18n="facts.result">Result</dt>
+              <dd data-i18n="proj.tri.result">Used as the company's showcase project, which helped attract new investment</dd>
+            </dl>
+
+            <p data-i18n="proj.tri.p1">I designed (code and data) and developed the project's main systems, and carried out a complete rewrite of the whole project.</p>
+            <p data-i18n="proj.tri.p2">I can't share much about the specifics. I was in charge of the destination selection, shown in the map, and of how players interact with the tours.</p>
+            <p data-i18n="proj.tri.p3">I also mentored many of my colleagues, and taught Unreal Engine classes to students from different institutions.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ LATEST PROJECT ============ -->
+    <section class="section" id="latest" aria-labelledby="latest-title">
+      <div class="wrap section__inner">
+        <h2 id="latest-title" class="section__title" data-i18n="proj.latest.title">Latest project</h2>
+
+        <article class="latest">
+          <div class="latest__text">
+            <h3 class="item__title">CatBattles: Adventures</h3>
+            <p class="lede" data-i18n="proj.cat.lede">An Android game about collecting cats and battling with them, in the style of Pokémon.</p>
+            <dl class="facts">
+              <dt data-i18n="facts.platform">Platform</dt>
+              <dd><span class="key android"></span>Android</dd>
+              <dt data-i18n="facts.year">Year</dt>
+              <dd>2024–2025</dd>
+              <dt data-i18n="facts.builtwith">Built with</dt>
+              <dd>Kotlin, Jetpack Compose, Room, LiveData/Flow</dd>
+            </dl>
+            <!-- If the Google Play link changes, update it here and in the other pages. -->
+            <a class="btn android" href="https://play.google.com/store/apps/details?id=angelosz.catbattlegame" data-i18n="proj.cat.play">Find it on Google Play</a>
+            <p class="links"><a href="https://github.com/Angelosz/CatBattleGame" data-i18n="proj.cat.src">Source code on GitHub</a></p>
+          </div>
+
+          <div class="phones">
+            <figure class="phone">
+              <div class="shot shot--phone px android" data-ph="H">
+                <img src="assets/img/cat-home.png" data-fallback="https://static.wixstatic.com/media/fe1a8a_711911c5b6ff49b5ab13d8d18f7fd866~mv2.png/v1/fill/w_525,h_1101,al_c,q_90,enc_avif,quality_auto/fe1a8a_711911c5b6ff49b5ab13d8d18f7fd866~mv2.png" alt="Home screen of CatBattles: Adventures" data-i18n-attr="alt:proj.cat.alt1">
+              </div>
+              <figcaption data-i18n="proj.cat.cap1">Home screen</figcaption>
+            </figure>
+            <figure class="phone">
+              <div class="shot shot--phone px android" data-ph="C">
+                <img src="assets/img/cat-campaigns.png" data-fallback="https://static.wixstatic.com/media/fe1a8a_3f52d89d860e4497a14ec3f558165537~mv2.png/v1/fill/w_523,h_1083,al_c,q_90,enc_avif,quality_auto/fe1a8a_3f52d89d860e4497a14ec3f558165537~mv2.png" alt="Campaign selection screen of CatBattles: Adventures" data-i18n-attr="alt:proj.cat.alt2">
+              </div>
+              <figcaption data-i18n="proj.cat.cap2">Campaign selection</figcaption>
+            </figure>
+            <figure class="phone">
+              <div class="shot shot--phone px android" data-ph="E">
+                <img src="assets/img/cat-encyclopedia.png" data-fallback="https://static.wixstatic.com/media/fe1a8a_a6949a504cc54133955065ecc83822b6~mv2.png/v1/fill/w_529,h_1069,al_c,q_90,enc_avif,quality_auto/fe1a8a_a6949a504cc54133955065ecc83822b6~mv2.png" alt="Encyclopedia screen of CatBattles: Adventures" data-i18n-attr="alt:proj.cat.alt3">
+              </div>
+              <figcaption data-i18n="proj.cat.cap3">Encyclopedia</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ OTHER PROJECTS ============ -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="wrap section__inner">
+        <div class="section__head">
+          <h2 id="projects-title" class="section__title" data-i18n="proj.other.title">Other projects</h2>
+          <div class="filter" role="group" aria-label="Filter projects by engine" data-i18n-attr="aria-label:proj.filter.label">
+            <button type="button" class="chip px" style="--c: var(--fog)" data-filter="all" aria-pressed="true" data-i18n="proj.filter.all">All</button>
+            <button type="button" class="chip px unreal" data-filter="unreal" aria-pressed="false">Unreal Engine</button>
+            <button type="button" class="chip px unity" data-filter="unity" aria-pressed="false">Unity</button>
+            <button type="button" class="chip px android" data-filter="android" aria-pressed="false" data-i18n="proj.filter.android">Android and Kotlin</button>
+            <button type="button" class="chip px cpp" data-filter="cpp" aria-pressed="false" data-i18n="proj.filter.cpp">C++ engine</button>
+          </div>
+        </div>
+        <p class="visually-hidden" id="filter-status" role="status" aria-live="polite"></p>
+
+        <!--
+          HOW THE CARDS WORK
+
+          Every project is one <li class="tile ...">. Its order here is its order on the page.
+          A card has up to three parts:
+
+            1. The main picture or video (optional, first child). Shown all the time.
+            2. ".tile__body": engine, year, title, one line, links and the "See more" button.
+            3. ".tile__more": what appears when "See more" is clicked. It opens with
+               an animation and pushes the rest of the page down. Put here the details
+               and any extra pictures or videos. A project with several pictures or
+               videos shows only the main one in the card; the rest go here.
+
+          - Small card: leave out the main picture and add the class "tile--compact".
+            Put its picture or video in ".tile__more" instead.
+          - Year: change the number in <span class="year">.
+          - Hidden until "Show more projects": add data-extra and hidden to the <li>.
+          - Filter: data-engine can be unreal, unity, android or cpp. A filter button
+            only appears when at least one visible card uses it.
+          - Videos: each ".video" box shows the YouTube thumbnail and plays the video
+            on the page when clicked. To use another video, change the ID in the
+            thumbnail address, in the link, and in data-video (the ID is the part
+            after "v=" in the YouTube address).
+          - Images: the file in assets/img/ is used when it exists. Until then,
+            data-fallback loads the picture from your old Wix site.
+          - Languages: text with data-i18n has a Spanish version in js/i18n.js.
+        -->
+        <ul class="tiles" id="project-list">
+
+          <li class="tile px unreal" data-engine="unreal">
+            <figure class="shot" data-ph="C">
+              <img src="assets/img/cell-by-cell.png" data-fallback="https://static.wixstatic.com/media/fe1a8a_bdae257f28194a5e93ca6d99e1eaa56d~mv2.png/v1/fill/w_845,h_428,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/NotBuilder.png" loading="lazy" decoding="async" alt="Screenshot of Cell by Cell, an idle game made in Unreal Engine 5" data-i18n-attr="alt:proj.cell.alt">
+            </figure>
+            <div class="tile__body">
+              <p class="meta"><span class="engine"><span class="key"></span>Unreal Engine 5</span><span class="year">2025</span></p>
+              <h3 class="item__title">Cell by Cell</h3>
+              <p data-i18n="proj.cell.sum">An idle game where you build structures to gain resources. To complete the map, you have to explore every cell.</p>
+              <button type="button" class="toggle toggle--small px" aria-expanded="false" aria-controls="more-cell">See more</button>
+            </div>
+            <div class="tile__more" id="more-cell">
+              <div class="tile__more-inner"><div class="tile__more-body">
+                <dl class="facts">
+                  <dt data-i18n="facts.idea">Idea</dt>
+                  <dd data-i18n="proj.cell.idea">An idle game I played on my phone, and thought would be fun to make and learn from</dd>
+                  <dt data-i18n="facts.art">Art</dt>
+                  <dd data-i18n="proj.cell.art">Made by me</dd>
+                </dl>
+              </div></div>
+            </div>
+          </li>
+
+          <li class="tile px unity" data-engine="unity">
+            <figure class="shot" data-ph="B">
+              <img src="assets/img/back-from-hell.png" data-fallback="https://static.wixstatic.com/media/fe1a8a_d6aebb3d28104f3b8abb0dda6c1ae5f6~mv2.png/v1/fill/w_600,h_338,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/BackFromHell_edited.png" loading="lazy" decoding="async" alt="Screenshot of Back From Hell, a game jam project made in Unity" data-i18n-attr="alt:proj.back.alt">
+            </figure>
+            <div class="tile__body">
+              <p class="meta"><span class="engine"><span class="key"></span>Unity</span><span class="year">2024</span></p>
+              <h3 class="item__title">Back From Hell</h3>
+              <p data-i18n="proj.back.sum">A small Isaac-style game, made for the Canary Game Island 2024 game jam.</p>
+              <p class="links"><a href="https://drive.google.com/file/d/11VJtJG93aGjfvmOYAEIZy_Tuc1RmEoYb/view" data-i18n="proj.download">Download (Google Drive)</a></p>
+              <button type="button" class="toggle toggle--small px" aria-expanded="false" aria-controls="more-back">See more</button>
+            </div>
+            <div class="tile__more" id="more-back">
+              <div class="tile__more-inner"><div class="tile__more-body">
+                <dl class="facts">
+                  <dt data-i18n="facts.madefor">Made for</dt>
+                  <dd data-i18n="proj.back.madefor">Canary Game Island 2024, a game jam</dd>
+                  <dt data-i18n="facts.whyhere">Why it's here</dt>
+                  <dd data-i18n="proj.back.why">It started as a game jam entry, and I liked it enough to feature it</dd>
+                </dl>
+                <p class="links"><a href="https://angelosz.itch.io/back-from-hell" data-i18n="proj.back.itch">Page on itch.io</a></p>
+              </div></div>
+            </div>
+          </li>
+
+          <li class="tile px unreal" data-engine="unreal">
+            <div class="shot video" data-ph="H" data-video="PR1uIWa_eZk" data-title="The Hero, video 1" data-title-key="proj.hero.v1">
+              <a class="video__link" href="https://www.youtube.com/watch?v=PR1uIWa_eZk" target="_blank" rel="noopener">
+                <img src="https://i.ytimg.com/vi/PR1uIWa_eZk/hqdefault.jpg" loading="lazy" alt="">
+                <span class="video__play" aria-hidden="true" data-i18n="video.play">Play video</span>
+              </a>
+            </div>
+            <div class="tile__body">
+              <p class="meta"><span class="engine"><span class="key"></span>Unreal Engine 4</span><span class="year">2015</span></p>
+              <h3 class="item__title">The Hero</h3>
+              <p data-i18n="proj.hero.sum">A Zelda-style game. The first level is available to download.</p>
+              <p class="links"><a href="https://drive.google.com/file/d/0B8dBNnLtp6thYi0tVF9nSTZuR2s/view?resourcekey=0-ALtelFTW497iCyR91Vydsw" data-i18n="proj.download">Download (Google Drive)</a></p>
+              <button type="button" class="toggle toggle--small px" aria-expanded="false" aria-controls="more-hero">See more</button>
+            </div>
+            <div class="tile__more" id="more-hero">
+              <div class="tile__more-inner"><div class="tile__more-body">
+                <div class="shot video" data-ph="H" data-video="g8lMX03bSx8" data-title="The Hero, video 2" data-title-key="proj.hero.v2">
+                  <a class="video__link" href="https://www.youtube.com/watch?v=g8lMX03bSx8" target="_blank" rel="noopener">
+                    <img src="https://i.ytimg.com/vi/g8lMX03bSx8/hqdefault.jpg" loading="lazy" alt="">
+                    <span class="video__play" aria-hidden="true" data-i18n="video.play">Play video</span>
+                  </a>
+                </div>
+              </div></div>
+            </div>
+          </li>
+
+          <li class="tile tile--compact px unity" data-engine="unity" data-extra hidden>
+            <div class="tile__body">
+              <p class="meta"><span class="engine"><span class="key"></span>Unity</span><span class="year">2025</span></p>
+              <h3 class="item__title">Defend the Realm</h3>
+              <p data-i18n="proj.defend.sum">The base game for a tower defense.</p>
+              <button type="button" class="toggle toggle--small px" aria-expanded="false" aria-controls="more-defend">See more</button>
+            </div>
+            <div class="tile__more" id="more-defend">
+              <div class="tile__more-inner"><div class="tile__more-body">
+                <div class="shot video" data-ph="D" data-video="NKAczxx_xSM" data-title="Defend the Realm video" data-title-key="proj.defend.v">
+                  <a class="video__link" href="https://www.youtube.com/watch?v=NKAczxx_xSM" target="_blank" rel="noopener">
+                    <img src="https://i.ytimg.com/vi/NKAczxx_xSM/hqdefault.jpg" loading="lazy" alt="">
+                    <span class="video__play" aria-hidden="true" data-i18n="video.play">Play video</span>
+                  </a>
+                </div>
+              </div></div>
+            </div>
+          </li>
+
+          <li class="tile tile--compact px unreal" data-engine="unreal" data-extra hidden>
+            <div class="tile__body">
+              <p class="meta"><span class="engine"><span class="key"></span>Unreal Engine</span><span class="year">2025</span></p>
+              <h3 class="item__title">The Adventurer</h3>
+              <p data-i18n="proj.adv.sum">A concept for a mobile game.</p>
+              <button type="button" class="toggle toggle--small px" aria-expanded="false" aria-controls="more-adventurer">See more</button>
+            </div>
+            <div class="tile__more" id="more-adventurer">
+              <div class="tile__more-inner"><div class="tile__more-body">
+                <div class="shot video" data-ph="A" data-video="YdZUjRlmWfU" data-title="The Adventurer video" data-title-key="proj.adv.v">
+                  <a class="video__link" href="https://www.youtube.com/watch?v=YdZUjRlmWfU" target="_blank" rel="noopener">
+                    <img src="https://i.ytimg.com/vi/YdZUjRlmWfU/hqdefault.jpg" loading="lazy" alt="">
+                    <span class="video__play" aria-hidden="true" data-i18n="video.play">Play video</span>
+                  </a>
+                </div>
+              </div></div>
+            </div>
+          </li>
+
+          <!--
+            TEMPLATE: when CatBattles: Adventures is no longer your latest project, move it
+            here as a small card that opens to show its screenshots. Copy this block, remove
+            the comment marks, and delete the "Latest project" section above. Add
+            "data-extra hidden" to the <li> if you want it under "Show more projects".
+            The same block works for any small project: change the text, the filter
+            (data-engine), and the picture or video, and give "tile__more" its own id.
+
+          <li class="tile tile--compact px android" data-engine="android">
+            <div class="tile__body">
+              <p class="meta"><span class="engine"><span class="key"></span>Android</span><span class="year">2024–2025</span></p>
+              <h3 class="item__title">CatBattles: Adventures</h3>
+              <p data-i18n="proj.cat.lede">An Android game about collecting cats and battling with them, in the style of Pokémon.</p>
+              <p class="links"><a href="https://play.google.com/store/apps/details?id=angelosz.catbattlegame">Google Play</a></p>
+              <button type="button" class="toggle toggle--small px" aria-expanded="false" aria-controls="more-catbattles">See more</button>
+            </div>
+            <div class="tile__more" id="more-catbattles">
+              <div class="tile__more-inner"><div class="tile__more-body">
+                <div class="phones">
+                  <div class="shot shot--phone px android" data-ph="H"><img src="assets/img/cat-home.png" data-fallback="https://static.wixstatic.com/media/fe1a8a_711911c5b6ff49b5ab13d8d18f7fd866~mv2.png/v1/fill/w_525,h_1101,al_c,q_90,enc_avif,quality_auto/fe1a8a_711911c5b6ff49b5ab13d8d18f7fd866~mv2.png" loading="lazy" alt="Home screen of CatBattles: Adventures"></div>
+                  <div class="shot shot--phone px android" data-ph="C"><img src="assets/img/cat-campaigns.png" data-fallback="https://static.wixstatic.com/media/fe1a8a_3f52d89d860e4497a14ec3f558165537~mv2.png/v1/fill/w_523,h_1083,al_c,q_90,enc_avif,quality_auto/fe1a8a_3f52d89d860e4497a14ec3f558165537~mv2.png" loading="lazy" alt="Campaign selection screen of CatBattles: Adventures"></div>
+                  <div class="shot shot--phone px android" data-ph="E"><img src="assets/img/cat-encyclopedia.png" data-fallback="https://static.wixstatic.com/media/fe1a8a_a6949a504cc54133955065ecc83822b6~mv2.png/v1/fill/w_529,h_1069,al_c,q_90,enc_avif,quality_auto/fe1a8a_a6949a504cc54133955065ecc83822b6~mv2.png" loading="lazy" alt="Encyclopedia screen of CatBattles: Adventures"></div>
+                </div>
+                <p>Write the extra details here.</p>
+              </div></div>
+            </div>
+          </li>
+          -->
+
+        </ul>
+
+        <div class="showmore" id="show-more-wrap" hidden>
+          <button type="button" class="toggle px" id="show-more" aria-expanded="false" aria-controls="project-list">Show more projects</button>
+        </div>
+
+        <p class="more"><span data-i18n="proj.more.before">More game jam games are on</span> <a href="https://angelosz.itch.io/" data-i18n="proj.more.link">my itch.io page</a>.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <p>© <span id="year">2026</span> Ángel Cabrera Gil</p>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
