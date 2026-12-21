@@ -69,8 +69,6 @@
 .android { --c: var(--android); }
 .cpp     { --c: var(--cpp); }
 
-/* To hide the engine page for now (menu link and home banner), remove the
-   comment marks around the next line. */
 /* Hidden for an instant while a Spanish page is being translated (see the <head> script). */
 html.i18n-pending body { visibility: hidden; }
 
@@ -658,6 +656,14 @@ a:hover { text-decoration-color: var(--unity); }
   border: 4px dashed var(--edge-hi);
   color: var(--muted);
 }
+
+/* ------------------------------------------------------------
+   Privacy policy page (catbattles_privacypolicy.html)
+------------------------------------------------------------ */
+.policy__app { margin-top: 1.25rem; font: 600 clamp(1.3rem, 3vw, 1.75rem) / 1.2 var(--font-display); }
+.policy__text { margin-top: 1.25rem; max-width: 40rem; font-size: 1.25rem; }
+.policy__small { margin-top: 1.5rem; max-width: 40rem; color: var(--muted); }
+.policy__small a { color: var(--fog); }
 
 /* ------------------------------------------------------------
    Latest project
